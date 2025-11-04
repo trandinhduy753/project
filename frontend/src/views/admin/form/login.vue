@@ -19,23 +19,17 @@
     const store = useStore();
     const router = useRouter()
     const fetchLogin = async (data) => {
-        store.dispatch('admin/account/' + account.admin_login, data)
-            .then(result => {
-                if(result.ok ==='success') {
-                    toast.success('Đăng nhập thành công')
-                    setTimeout(() => {
-                        router.push({name: 'admin_sadboizz.dashboard'})
-                    }, 500);
-                    
-                }
-                else {
-                    toast.error('Đăng nhập không thành công')
-                }
-
-            })
-            .catch(error => {
-                console.error("Lỗi:", error);
-        });
+        const result = await store.dispatch('admin/account/' + account.admin_login, data);
+        if(result.ok === 'success') {
+            toast.success('Đăng nhập thành công')
+            setTimeout(() => {
+                router.push({name: 'admin_sadboizz.dashboard'})
+            }, 500);
+            
+        }
+        else {
+            toast.error('Đăng nhập không thành công')
+        }
         
     }
     

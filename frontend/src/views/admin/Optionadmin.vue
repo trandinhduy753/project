@@ -18,6 +18,12 @@ const admin_option = reactive([
         other: []
     },
     {
+        title: 'Phân quyền',
+        router: 'admin_sadboizz.authorization',
+        opt: 'authorization',
+        other: []
+    },
+    {
         title: 'Quản lý nhân viên',
         router: 'admin_sadboizz.employee',
         opt: 'employee',

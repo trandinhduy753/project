@@ -13,7 +13,7 @@ export default {
         catch (error) {
             console.log('error login', error)
             return {
-                ok: error
+                ok: 'error'
             }
         }
     },

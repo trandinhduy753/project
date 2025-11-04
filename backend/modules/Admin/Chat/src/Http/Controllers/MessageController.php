@@ -27,11 +27,7 @@ class MessageController extends Controller
 
             $messages = $this->messageRepo->getDetailChat($user_id, $employee->id, $page, $count);
 
-
-            Log::info('📤 Sending message, broadcasting now...');
             broadcast(new MessagesFetched([$messages]))->toOthers();
-            Log::info('✅ Broadcast call executed.');
-
 
             return response()->json([
                 'status' => 'success',
